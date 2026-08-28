@@ -1,0 +1,17 @@
+ca-certificates
+curl
+git
+libgl1
+libglib2.0-0
+libportaudio2
+python3-absl
+python3-certifi
+python3-dev
+python3-flatbuffers
+python3-matplotlib
+python3-numpy
+python3-pip
+python3-serial
+python3-venv
+python3-yaml
+v4l-utils

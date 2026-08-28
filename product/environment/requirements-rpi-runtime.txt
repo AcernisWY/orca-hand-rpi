@@ -1,0 +1,12 @@
+# Runtime requirements verified on Raspberry Pi 5 / Debian 12 / aarch64.
+# Documentation only. The supported install path is ../install.sh, which uses
+# Debian packages for base modules and the bundled wheels for OpenCV/MediaPipe.
+# Do not run `pip install -r` on a clean Pi.
+numpy==1.24.2
+PyYAML==6.0
+pyserial==3.5
+opencv-python-headless==4.10.0.84
+mediapipe==1.0.1
+
+# The Feetech product path does not import Dynamixel SDK at runtime.
+# Add dynamixel-sdk only when a Dynamixel product variant is introduced.

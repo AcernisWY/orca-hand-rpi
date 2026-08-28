@@ -1,0 +1,226 @@
+motor_type: feetech
+baudrate: 1000000
+port: auto
+max_current: 400
+type: left
+control_mode: current_based_position
+motor_ids:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+joint_ids:
+- thumb_mcp
+- thumb_abd
+- thumb_pip
+- thumb_dip
+- index_abd
+- index_mcp
+- index_pip
+- middle_abd
+- middle_mcp
+- middle_pip
+- ring_abd
+- ring_mcp
+- ring_pip
+- pinky_abd
+- pinky_mcp
+- pinky_pip
+- wrist
+joint_to_motor_map:
+  thumb_mcp: -12
+  thumb_abd: -11
+  thumb_pip: -9
+  thumb_dip: 10
+  index_abd: 6
+  index_mcp: -7
+  index_pip: 8
+  middle_abd: 5
+  middle_mcp: -16
+  middle_pip: -1
+  ring_abd: -13
+  ring_mcp: -15
+  ring_pip: -14
+  pinky_abd: 4
+  pinky_mcp: -2
+  pinky_pip: 3
+  wrist: -17
+joint_roms:
+  thumb_mcp:
+  - -50
+  - 50
+  thumb_abd:
+  - -20
+  - 42
+  thumb_pip:
+  - -12
+  - 108
+  thumb_dip:
+  - -20
+  - 112
+  index_abd:
+  - -37
+  - 37
+  index_mcp:
+  - -20
+  - 95
+  index_pip:
+  - -20
+  - 108
+  middle_abd:
+  - -37
+  - 37
+  middle_mcp:
+  - -20
+  - 91
+  middle_pip:
+  - -20
+  - 107
+  ring_abd:
+  - -37
+  - 37
+  ring_mcp:
+  - -20
+  - 91
+  ring_pip:
+  - -20
+  - 107
+  pinky_abd:
+  - -37
+  - 37
+  pinky_mcp:
+  - -20
+  - 98
+  pinky_pip:
+  - -20
+  - 108
+  wrist:
+  - -50
+  - 30
+neutral_position:
+  middle_pip: 37.104
+  pinky_mcp: 54.196
+  pinky_pip: 21.568
+  pinky_abd: -12.026
+  middle_abd: 1.981
+  index_abd: 16.792
+  index_mcp: 5.575
+  index_pip: 43.485
+  thumb_mcp: 1.573
+  thumb_pip: 25.297
+  thumb_abd: 13.983
+  thumb_dip: -3.8
+  ring_abd: -12.164
+  ring_pip: 32.033
+  ring_mcp: 16.628
+  middle_mcp: 28.331
+  wrist: -0.185
+calibration_current: 350
+calibration_step_size: 0.1
+calibration_step_period: 0.001
+calibration_num_stable: 10
+calibration_threshold: 0.01
+calibration_sequence:
+- step: 1
+  joints:
+    thumb_mcp: flex
+- step: 2
+  joints:
+    thumb_mcp: extend
+- step: 3
+  joints:
+    thumb_abd: flex
+- step: 4
+  joints:
+    thumb_abd: extend
+- step: 5
+  joints:
+    thumb_pip: flex
+- step: 6
+  joints:
+    thumb_pip: extend
+- step: 7
+  joints:
+    thumb_dip: flex
+- step: 8
+  joints:
+    thumb_dip: extend
+- step: 9
+  joints:
+    index_abd: flex
+    middle_abd: flex
+    ring_abd: flex
+    pinky_abd: flex
+- step: 10
+  joints:
+    index_abd: extend
+    middle_abd: extend
+    ring_abd: extend
+    pinky_abd: extend
+- step: 11
+  joints:
+    index_mcp: flex
+- step: 12
+  joints:
+    index_mcp: extend
+- step: 13
+  joints:
+    index_pip: flex
+- step: 14
+  joints:
+    index_pip: extend
+- step: 15
+  joints:
+    middle_mcp: flex
+- step: 16
+  joints:
+    middle_mcp: extend
+- step: 17
+  joints:
+    middle_pip: flex
+- step: 18
+  joints:
+    middle_pip: extend
+- step: 19
+  joints:
+    ring_mcp: flex
+- step: 20
+  joints:
+    ring_mcp: extend
+- step: 21
+  joints:
+    ring_pip: flex
+- step: 22
+  joints:
+    ring_pip: extend
+- step: 23
+  joints:
+    pinky_mcp: flex
+- step: 24
+  joints:
+    pinky_mcp: extend
+- step: 25
+  joints:
+    pinky_pip: flex
+- step: 26
+  joints:
+    pinky_pip: extend
+- step: 27
+  joints:
+    wrist: flex
+- step: 28
+  joints:
+    wrist: extend

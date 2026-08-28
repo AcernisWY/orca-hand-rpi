@@ -1,0 +1,40 @@
+version: 1
+finger_angles:
+  index:
+    mcp:
+      open: 135.086
+      closed: 113.127
+    pip:
+      open: 176.916
+      closed: 87.497
+  middle:
+    mcp:
+      open: 163.492
+      closed: 118.45
+    pip:
+      open: 146.467
+      closed: 95.618
+  ring:
+    mcp:
+      open: 155.622
+      closed: 109.173
+    pip:
+      open: 158.467
+      closed: 90.299
+  pinky:
+    mcp:
+      open: 166.609
+      closed: 136.078
+    pip:
+      open: 164.953
+      closed: 102.898
+thumb_angles:
+  mcp:
+    open: 171.653
+    closed: 138.926
+  ip:
+    open: 158.443
+    closed: 114.877
+thumb_abduction:
+  open_ratio: 1.40826
+  closed_ratio: 0.80409

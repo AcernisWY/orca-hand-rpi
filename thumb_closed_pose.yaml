@@ -1,0 +1,8 @@
+version: 2
+capture_method: powered_command_targets
+recorded_at: '2026-08-07T08:57:46.370208+00:00'
+joints:
+  thumb_mcp: 9.191
+  thumb_abd: 11.169
+  thumb_pip: 63.287
+  thumb_dip: 106.792

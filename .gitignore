@@ -1,0 +1,15 @@
+# Device-local configuration and runtime state
+orca-hand.env
+run/
+*.log
+*.jsonl
+
+# Python and release build output
+__pycache__/
+*.py[cod]
+.release-stage/
+dist/
+
+# Backups and temporary calibration files
+*.bak*
+*.codex.tmp
