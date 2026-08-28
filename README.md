@@ -1,9 +1,13 @@
-# ORCA Hand V1 Feetech Raspberry Pi
+# ORCA Hand V1 Feetech Runtime
 
-树莓派端产品运行包，适用于 **ORCA Hand V1 左手 + Feetech SCServo 17 舵机 + USB 摄像头**。
-仓库包含 ORCA 控制源码、飞特适配、视觉手势跟随和维护工具。
+本仓库提供两种独立运行方案，均适用于 **ORCA Hand V1 左手 + Feetech SCServo 17 舵机 + 摄像头**：
 
-## 一键安装
+- 树莓派端：树莓派摄像头和树莓派 USB 串口直接运行。
+- 电脑端：Ubuntu 虚拟机/物理机摄像头和电脑 USB 串口直接运行，树莓派不参与。
+
+两种方案使用相同的 ORCA 控制源码、飞特适配、视觉跟随和维护工具。
+
+## 树莓派一键安装
 
 在干净的 Raspberry Pi OS / Debian 12 `aarch64` 镜像中执行：
 
@@ -17,6 +21,49 @@ OpenCV / MediaPipe wheel、自动识别飞特串口，并执行不连接舵机�
 自动校准、张紧或启动舵机。
 
 也可以手动执行 `git clone` 后运行根目录的 `./install.sh`。
+
+## Ubuntu 电脑一键安装
+
+目标环境为 **Ubuntu 22.04/24.04、x86_64**。先在 VirtualBox 中将 USB 摄像头和 Feetech
+串口设备连接到 Ubuntu 虚拟机；摄像头应出现在 `/dev/video0`，串口通常为 `/dev/ttyUSB0`
+或 `/dev/ttyACM0`。然后在虚拟机终端执行：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AcernisWY/orca-hand-rpi/main/bootstrap-pc.sh \
+  | ORCA_REPO_URL=https://github.com/AcernisWY/orca-hand-rpi.git bash
+```
+
+安装器会安装 Ubuntu 系统包、创建 `~/orca_hand_pc/venv/`、从 PyPI 安装 x86_64
+OpenCV/MediaPipe 依赖、加入 `dialout` 用户组，并执行不连接舵机的完整性检查。安装器不会
+自动校准、张紧或启动舵机。加入 `dialout` 后需要注销并重新登录，或者重启虚拟机。
+
+如果已经手动下载仓库，也可以执行：
+
+```bash
+cd ~/orca_hand_control
+./install-pc.sh
+```
+
+### VirtualBox 硬件连接
+
+在虚拟机窗口菜单选择 `设备 > USB`，勾选 Feetech USB 串口适配器。摄像头使用 USB 摄像头
+时同样勾选对应设备；也可以在 VirtualBox 的摄像头设置中启用虚拟机摄像头。进入 Ubuntu
+后检查：
+
+```bash
+ls -l /dev/video*
+v4l2-ctl --list-devices
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+```
+
+如果摄像头不是 `/dev/video0`，在安装后编辑仓库内的 `orca-hand.env`，例如：
+
+```bash
+ORCA_CAMERA=/dev/video2
+```
+
+如果有多个串口适配器，可以在 `orca_core/models/v1/orcahand-left/config.yaml` 中把
+`port: auto` 改为实际设备，例如 `port: /dev/ttyUSB0`。
 
 ## 三项产品功能
 
@@ -51,7 +98,8 @@ cd ~/orca_hand_control
 ./gesture_follow.sh start
 ```
 
-在浏览器打开 `http://树莓派IP:8090/`。停止并卸力：
+树莓派端在浏览器打开 `http://树莓派IP:8090/`；电脑端在虚拟机内打开
+`http://127.0.0.1:8090/`。停止并卸力：
 
 ```bash
 ./gesture_follow.sh stop
@@ -77,11 +125,13 @@ cd ~/orca_hand_control
 ./thumb_pose_capture.sh start
 ```
 
-然后在 `http://树莓派IP:8091/` 完成记录。
+然后在树莓派端的 `http://树莓派IP:8091/` 或电脑端的 `http://127.0.0.1:8091/` 完成记录。
 
 ## 产品边界
 
 - 当前版本只支持 ORCA Hand V1 左手和 Feetech SCServo。
-- 目标环境为 Raspberry Pi 5、Debian 12、`aarch64`。
+- 树莓派目标环境为 Raspberry Pi 5、Raspberry Pi OS/Debian 12、`aarch64`。
+- 电脑端目标环境为 Ubuntu 22.04/24.04、`x86_64`；Windows 主机上的虚拟机必须完成 USB
+  摄像头和串口直通。
 - ORCA `orca_core` 源码按 MIT 许可证随仓库发布，详见 `product/LICENSE-ORCA-MIT.txt`。
 - 完整硬件、参数和依赖清单见 `product/`。

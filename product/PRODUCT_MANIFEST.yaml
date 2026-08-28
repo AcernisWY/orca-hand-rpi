@@ -1,8 +1,8 @@
 schema_version: 1
 product:
-  id: orca-hand-rpi
-  release: 0.1.0
-  target: Raspberry Pi 5 / Debian 12 / aarch64
+  id: orca-hand
+  release: 0.2.0
+  target: Raspberry Pi 5 / Debian 12 / aarch64 or Ubuntu 22.04+ / x86_64
   scope: ORCA Hand V1 left hand with Feetech SCServo and camera gesture following
 
 hardware_profile:
@@ -43,6 +43,8 @@ software_layers:
       - gesture_follow.sh
       - lock_servos.sh
       - orca_hand.sh
+      - bootstrap-pc.sh
+      - install-pc.sh
     status: Product-specific camera preview, hand-pose mapping, smoothing, occlusion compensation and motor following
   maintenance:
     paths:
@@ -74,6 +76,22 @@ runtime:
     pyserial: 3.5
     opencv-python-headless: 4.10.0
     mediapipe: 1.0.1
+
+pc_runtime:
+  python: 3.10+
+  architecture: x86_64
+  environment_path: ~/orca_hand_pc/venv/
+  environment_mode: Isolated Python virtual environment with PyPI wheels
+  pinned_runtime_requirements: product/environment/requirements-pc-runtime.txt
+  system_packages: product/system-packages-pc.txt
+  installer: install-pc.sh
+  bootstrap: bootstrap-pc.sh
+  verified_modules:
+    numpy: 1.26.4
+    PyYAML: 6.0.2
+    pyserial: 3.5
+    opencv-python-headless: 4.10.0.84
+    mediapipe: 0.10.21
 
 runtime_parameters:
   preview_port: 8090

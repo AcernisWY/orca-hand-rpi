@@ -1,0 +1,6 @@
+# Runtime requirements for Ubuntu 22.04/Debian x86_64.
+numpy==1.26.4
+PyYAML==6.0.2
+pyserial==3.5
+opencv-python-headless==4.10.0.84
+mediapipe==0.10.21
