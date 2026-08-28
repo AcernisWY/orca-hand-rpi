@@ -10,6 +10,7 @@
 
 import atexit
 import logging
+import os
 import threading
 import time
 from typing import Optional, Sequence, Tuple
@@ -272,6 +273,26 @@ class FeetechClient(MotorClient):
         every ID in ``id_range``, and returns a list of dicts with keys
         ``id``, ``baud_rate``, ``model_name``. Doesn't change motor state.
         """
+        stale_device_path = bool(
+            port and port.startswith("/dev/") and not os.path.exists(port)
+        )
+        if not port or port == "auto" or stale_device_path:
+            from ..utils.utils import auto_detect_port, find_single_usb_serial_port
+
+            detected_port = auto_detect_port(FEETECH) or find_single_usb_serial_port()
+            if not detected_port:
+                logging.warning(
+                    "Cannot scan Feetech motors: no USB serial adapter found"
+                )
+                return []
+            if stale_device_path:
+                logging.info(
+                    "Configured Feetech port %s is unavailable; using %s",
+                    port,
+                    detected_port,
+                )
+            port = detected_port
+
         if baud_rates is None:
             baud_rates = list(FEETECH_BAUD_RATE_MAP.keys())
         detected_motors = []

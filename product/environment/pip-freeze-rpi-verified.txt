@@ -60,7 +60,7 @@ MarkupSafe==2.1.2
 matplotlib==3.6.3
 matplotlib-inline==0.1.6
 mccabe==0.7.0
-mediapipe @ file:///home/wheeltec/orca_hand_control/mediapipe-1.0.1-py3-none-manylinux_2_28_aarch64.whl
+mediapipe==1.0.1
 meson==1.0.1
 more-itertools==8.10.0
 mpmath==0.0.0
@@ -71,7 +71,7 @@ nudatus==0.0.5
 numpy==1.24.2
 oauthlib==3.2.2
 olefile==0.46
-opencv-python-headless @ file:///home/wheeltec/orca_hand_control/opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_aarch64.whl
+opencv-python-headless==4.10.0.84
 packaging==23.0
 parso==0.8.3
 pexpect==4.8.0

@@ -70,7 +70,7 @@ def main() -> int:
         add("config:middle_mcp_motor", config.get("joint_to_motor_map", {}).get("middle_mcp") == -16, str(config.get("joint_to_motor_map", {}).get("middle_mcp")))
         add(
             "config:serial_port",
-            config.get("port") == "auto" or bool(config.get("port")),
+            config.get("port") == "auto",
             str(config.get("port")),
         )
     except Exception as error:

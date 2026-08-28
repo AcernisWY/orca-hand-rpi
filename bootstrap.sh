@@ -30,4 +30,4 @@ else
     git clone --depth 1 --branch "$REF" "$REPO_URL" "$TARGET_DIR"
 fi
 
-exec "$TARGET_DIR/install.sh"
+exec bash "$TARGET_DIR/install.sh"

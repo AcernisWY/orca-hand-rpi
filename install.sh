@@ -6,7 +6,6 @@ TARGET_USER="${SUDO_USER:-${USER:-$(id -un)}}"
 TARGET_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
 TARGET_HOME="${TARGET_HOME:-$HOME}"
 VENV_DIR="${ORCA_VENV:-$TARGET_HOME/orca_hand_vision/venv}"
-CONFIG="$ROOT/orca_core/models/v1/orcahand-left/config.yaml"
 
 if [[ "$EUID" -eq 0 && -n "${SUDO_USER:-}" ]]; then
     echo "Run ./install.sh as your normal user, without sudo." >&2
@@ -103,32 +102,6 @@ PY
 SERIAL_PORT="$(detect_port || true)"
 if [[ -n "$SERIAL_PORT" ]]; then
     echo "Detected Feetech serial adapter: $SERIAL_PORT"
-    "$PYTHON" - "$CONFIG" "$SERIAL_PORT" <<'PY'
-import os
-import sys
-import tempfile
-from pathlib import Path
-
-import yaml
-
-config_path = Path(sys.argv[1])
-port = sys.argv[2]
-data = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
-data["port"] = port
-fd, temp_path = tempfile.mkstemp(
-    dir=config_path.parent, prefix=".config-", suffix=".yaml"
-)
-try:
-    with os.fdopen(fd, "w", encoding="utf-8") as stream:
-        yaml.safe_dump(data, stream, sort_keys=False, allow_unicode=False)
-    os.replace(temp_path, config_path)
-except BaseException:
-    try:
-        os.unlink(temp_path)
-    except FileNotFoundError:
-        pass
-    raise
-PY
 else
     echo "No known USB serial adapter detected; config remains in auto mode." >&2
     echo "Connect the hand before running calibration or follow mode." >&2
