@@ -158,16 +158,20 @@ def main() -> int:
             hand.stop_task(timeout=5.0)
         except Exception:
             pass
-        try:
-            hand.disable_torque()
-        finally:
-            hand.disconnect()
         if not completed:
             shutil.copy2(backup_path, calibration_path)
             print(
                 "Calibration did not complete; restored {}".format(backup_path),
                 flush=True,
             )
+        try:
+            hand.disable_torque()
+        except Exception as error:
+            print("Torque release failed: {}".format(error), flush=True)
+        try:
+            hand.disconnect()
+        except Exception as error:
+            print("Disconnect failed: {}".format(error), flush=True)
 
 
 if __name__ == "__main__":

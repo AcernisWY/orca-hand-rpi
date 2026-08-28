@@ -8,14 +8,15 @@
 在干净的 Raspberry Pi OS / Debian 12 `aarch64` 镜像中执行：
 
 ```bash
-git clone https://github.com/<组织或用户名>/<仓库名>.git ~/orca_hand_control
-cd ~/orca_hand_control
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/<组织或用户名>/<仓库名>/main/bootstrap.sh \
+  | ORCA_REPO_URL=https://github.com/<组织或用户名>/<仓库名>.git bash
 ```
 
 安装器会安装 Debian 系统包、创建独立虚拟环境、安装仓库内已验证的 aarch64
 OpenCV / MediaPipe wheel、自动识别飞特串口，并执行不连接舵机的完整性检查。安装器不会
 自动校准、张紧或启动舵机。
+
+也可以手动执行 `git clone` 后运行根目录的 `./install.sh`。
 
 ## 三项产品功能
 

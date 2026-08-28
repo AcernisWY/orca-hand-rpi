@@ -10,10 +10,14 @@ if [[ -z "$REPO_URL" ]]; then
     exit 1
 fi
 
-command -v git >/dev/null 2>&1 || {
-    echo "git is required. Install it with: sudo apt-get install -y git" >&2
-    exit 1
-}
+if ! command -v git >/dev/null 2>&1; then
+    command -v sudo >/dev/null 2>&1 || {
+        echo "sudo is required to install git." >&2
+        exit 1
+    }
+    sudo apt-get update
+    sudo apt-get install -y git
+fi
 
 if [[ -e "$TARGET_DIR" && ! -d "$TARGET_DIR/.git" ]]; then
     echo "Target exists but is not a Git checkout: $TARGET_DIR" >&2
