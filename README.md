@@ -8,8 +8,8 @@
 在干净的 Raspberry Pi OS / Debian 12 `aarch64` 镜像中执行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<组织或用户名>/<仓库名>/main/bootstrap.sh \
-  | ORCA_REPO_URL=https://github.com/<组织或用户名>/<仓库名>.git bash
+curl -fsSL https://raw.githubusercontent.com/AcernisWY/orca-hand-rpi/main/bootstrap.sh \
+  | ORCA_REPO_URL=https://github.com/AcernisWY/orca-hand-rpi.git bash
 ```
 
 安装器会安装 Debian 系统包、创建独立虚拟环境、安装仓库内已验证的 aarch64
